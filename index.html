@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Список дел (To-Do List)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div>
+        <h1>Список дел</h1>
+        <p class="subtitle">Организуйте своё время и следите за выполнением задач</p>
+      </div>
+      <button type="button" id="theme-toggle" class="btn-theme" title="Сменить тему">
+        🌙 Тёмная
+      </button>
+    </header>
+ 
+    <form id="task-form" class="task-form">
+      <div class="form-row">
+        <input
+          type="text"
+          id="task-input"
+          placeholder="Введите новую задачу..."
+          autocomplete="off"
+          required
+        >
+        <button type="button" id="new-favorite-btn" class="btn-icon" aria-pressed="false" title="Добавить в избранное">
+          ☆
+        </button>
+        <button type="submit" class="btn-add">Добавить</button>
+      </div>
+ 
+      <div class="form-meta">
+        <label class="meta-field">
+          <span>Дата:</span>
+          <input type="date" id="task-date">
+        </label>
+        <label class="meta-field">
+          <span>Время / дедлайн:</span>
+          <input type="time" id="task-time">
+        </label>
+      </div>
+    </form>
+ 
+    <div class="controls">
+      <div class="filters">
+        <button type="button" class="filter-btn active" data-filter="all">Все</button>
+        <button type="button" class="filter-btn" data-filter="favorite">Избранные</button>
+        <button type="button" class="filter-btn" data-filter="paused">На паузе</button>
+        <button type="button" class="filter-btn" data-filter="completed">Выполненные</button>
+      </div>
+      <span id="tasks-counter" class="counter">Осталось: 0</span>
+    </div>
+ 
+    <ul id="task-list" class="task-list"></ul>
+  </main>
+ 
+  <script src="storage.js"></script>
+  <script src="ui.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
